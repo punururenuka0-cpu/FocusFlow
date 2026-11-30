@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FocusFlow 3.0 | Student Productivity</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#dashboard" class="logo">FocusFlow<span>✦</span></a>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+            <a href="#tasks" class="nav-link">▤ My Tasks</a>
+            <a href="#focus" class="nav-link">◷ Focus Timer</a>
+            <a href="#analytics" class="nav-link">▥ Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="motivation-card">
+                <span>🌱</span>
+                <h4>Keep growing!</h4>
+                <p>Small steps every day lead to big achievements.</p>
+            </div>
+
+            <p class="sidebar-footer">Made with 💜 for students</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <p class="greeting-label">YOUR PERSONAL PRODUCTIVITY SPACE</p>
+                <h1 id="greeting">Good morning! ☀️</h1>
+                <p id="current-date" class="subtitle">Loading date...</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button id="theme-toggle" class="theme-button"
+                        aria-label="Toggle theme">🌙</button>
+
+                <div class="profile">
+                    <div class="profile-avatar">👩🏻‍💻</div>
+                    <div>
+                        <h3>Student</h3>
+                        <p>Keep growing!</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div>
+                <p class="banner-label">YOUR DAILY MOTIVATION</p>
+                <h2>Make today count ✨</h2>
+                <p>Focus on your goals. Every small step matters.</p>
+            </div>
+
+            <div class="banner-emoji">🌸</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Total Tasks</p>
+                    <span>📋</span>
+                </div>
+                <h2 id="total-tasks">0</h2>
+                <p class="stat-description">Planned activities</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Completed</p>
+                    <span>✅</span>
+                </div>
+                <h2 id="completed-tasks">0</h2>
+                <p class="stat-description">Accomplished tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Productivity</p>
+                    <span>🎯</span>
+                </div>
+                <h2 id="progress-percentage">0%</h2>
+                <p class="stat-description">Today's completion rate</p>
+            </div>
+
+        </section>
+
+
+        <!-- TASK MANAGER -->
+        <section class="tasks-section" id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks 📝</h2>
+                    <p>Organize your day, one task at a time.</p>
+                </div>
+                <span class="task-badge">SMART PLANNER</span>
+            </div>
+
+
+            <form id="task-form" class="task-form">
+
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="What do you need to do?"
+                    maxlength="100"
+                    required
+                >
+
+                <select id="task-category">
+                    <option value="Study">Study</option>
+                    <option value="Coding">Coding</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="task-priority">
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button type="submit" class="add-button">
+                    + Add Task
+                </button>
+
+            </form>
+
+
+            <div class="task-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+
+            <div id="task-list" class="task-list"></div>
+
+            <p id="empty-message" class="empty-message">
+                No tasks here. Add your first task! 🌸
+            </p>
+
+
+            <div class="task-progress-container">
+
+                <div class="progress-info">
+                    <span id="task-progress">0 of 0 tasks completed</span>
+                    <span id="progress-text">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOCUS TIMER -->
+        <section class="focus-section" id="focus">
+
+            <span class="focus-icon">⏳</span>
+
+            <h2>Focus Time</h2>
+
+            <p>Give your goals your full attention.</p>
+
+            <div class="timer-modes">
+                <button class="mode-btn active"
+                        data-minutes="25" data-mode="focus">
+                    Focus 25 min
+                </button>
+
+                <button class="mode-btn"
+                        data-minutes="5" data-mode="break">
+                    Short Break 5 min
+                </button>
+            </div>
+
+            <div id="timer" class="timer-display">25:00</div>
+
+            <p id="timer-status" class="timer-label">READY TO FOCUS</p>
+
+            <div class="timer-buttons">
+                <button id="start-btn" class="start-button">▶ Start</button>
+                <button id="pause-btn" class="pause-button">⏸ Pause</button>
+                <button id="reset-btn" class="reset-button">↻ Reset</button>
+            </div>
+
+            <p class="timer-note">🔔 Sound notification when your session ends</p>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="analytics-section" id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Productivity Analytics 📊</h2>
+                    <p>Understand your study habits.</p>
+                </div>
+                <span class="task-badge">LAST 7 DAYS</span>
+            </div>
+
+
+            <div class="analytics-card">
+
+                <div class="analytics-info">
+                    <span>Today's task completion</span>
+                    <strong id="analytics-percentage">0%</strong>
+                </div>
+
+                <div class="progress-track analytics-track">
+                    <div id="analytics-bar" class="progress-bar"></div>
+                </div>
+
+                <p id="analytics-message">
+                    Start completing tasks to track your progress!
+                </p>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <div class="chart-heading">
+                    <div>
+                        <h3>Weekly Activity</h3>
+                        <p>Tasks completed each day</p>
+                    </div>
+                    <span>📈</span>
+                </div>
+
+                <div id="weekly-chart" class="weekly-chart"></div>
+
+            </div>
+
+
+            <div class="insight-grid">
+
+                <div class="insight-card">
+                    <span>🏆</span>
+                    <p>Total completed</p>
+                    <h3 id="weekly-total">0</h3>
+                </div>
+
+                <div class="insight-card">
+                    <span>🔥</span>
+                    <p>Best study day</p>
+                    <h3 id="best-day">--</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>FocusFlow © 2026 | Built with HTML, CSS & JavaScript</p>
+            <p>Believe in your progress 💜</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
